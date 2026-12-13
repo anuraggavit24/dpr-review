@@ -1,5 +1,9 @@
 # DPR Review: a highway DPR checker whose accuracy you can measure, built to resist the document it checks
 
+[![Watch the demo video](https://img.youtube.com/vi/lBOpiSJBb_k/hqdefault.jpg)](https://youtu.be/lBOpiSJBb_k)
+
+**[Watch the demo video (about 3 minutes)](https://youtu.be/lBOpiSJBb_k)**: a forged real DPR page, caught.
+
 Entry for **NHAI Innovation Hackathon 8.0**: AI-enabled checks for reviewing Detailed Project Reports (DPRs) of National Highway projects.
 
 **AI proposes, algorithms decide.** An LLM reads the PDF and fills a fixed schema. Every value carries the page it came from. Plain Python then checks those values against the DPR's own arithmetic and against IRC rules, picking the code edition that was in force on the report's date. Every flag links to a PDF page and a rule clause. Accuracy is measured by planting known faults in DPRs and counting how many are caught (**DPR-Bench**).
