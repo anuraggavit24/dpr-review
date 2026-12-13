@@ -1,0 +1,552 @@
+# REAL Schedule of Rates: "Schedule of Rates for National Highways - Works 2018",
+# as printed in the Imphal-Jiribam (NH-37, Manipur) DPR cost volumes, Packages V and VII.
+# Both packages print an identical table (134 items, 0 differences), which is how this
+# file was cross-checked. Point rates in rupees per unit, keyed by SoR reference.
+#
+# Used by AR-SOR-OWN:
+#   * the SoR table printed in a DPR must match this file (an edited SoR table = flag)
+#   * every BOQ rate is compared with the SoR rate for its reference (review if
+#     below SoR, or above SoR x max_markup)
+# valid_to is not stated in the source; replace this file when a newer SoR is issued.
+name: Schedule of Rates for National Highways - Works 2018
+provenance: real
+state: manipur
+valid_from: '2018-01-01'
+source: Imphal-Jiribam NH-37 DPR, cost volume (Packages V and VII), SoR pages
+point_rates:
+- ref: 02.01/i
+  desc: Cutting of Trees, including cutting of trunks, branches and removal of stumps
+  unit: Each
+  rate: 388.42
+- ref: 02.01/ii
+  desc: Cutting of Trees, including cutting of trunks, branches and removal of stumps
+  unit: Each
+  rate: 716.32
+- ref: 02.01/iii
+  desc: Cutting of Trees, including cutting of trunks, branches and removal of stumps
+  unit: Each
+  rate: 1360.04
+- ref: 02.01/iv
+  desc: Cutting of Trees, including cutting of trunks, branches and removal of stumps
+  unit: Each
+  rate: 2550.68
+- ref: 02.01/v
+  desc: Cutting of Trees, including cutting of trunks, branches and removal of stumps
+  unit: Each
+  rate: 4287.8
+- ref: 02.03/a/i
+  desc: Clearing and grubbing road land including uprooting rank vegetation, grass,
+  unit: Ha
+  rate: 77440.0
+- ref: 02.03/a/ii
+  desc: Clearing and grubbing road land including uprooting rank vegetation, grass,
+  unit: Ha
+  rate: 103818.0
+- ref: 02.03/b
+  desc: Clearing and grubbing road land including uprooting rank vegetation, grass,
+  unit: Ha
+  rate: 59319.65
+- ref: 02.04/i/a
+  desc: Dismantling upto 1.5m in foundation and/or 1.5m above ground level including
+  unit: cum
+  rate: 591.45
+- ref: 02.04/i/b
+  desc: Dismantling upto 1.5m in foundation and/or 1.5m above ground level including
+  unit: cum
+  rate: 693.57
+- ref: 02.04/i/c
+  desc: Dismantling upto 1.5m in foundation and/or 1.5m above ground level including
+  unit: cum
+  rate: 1739.01
+- ref: 02.04/ii/a
+  desc: Dismantling Brick / Tile work
+  unit: cum
+  rate: 387.2
+- ref: 02.04/ii/b
+  desc: Dismantling Brick / Tile work
+  unit: cum
+  rate: 489.32
+- ref: 02.04/ii/c
+  desc: Dismantling Brick / Tile work
+  unit: cum
+  rate: 346.35
+- ref: 02.04/ii/d
+  desc: Dismantling Brick / Tile work
+  unit: cum
+  rate: 325.93
+- ref: 02.04/iii/a
+  desc: Dismantling stone masonry
+  unit: Cum
+  rate: 423.46
+- ref: 02.04/iii/b
+  desc: Dismantling stone masonry
+  unit: Cum
+  rate: 489.32
+- ref: 02.04/iii/c
+  desc: Dismantling stone masonry
+  unit: Cum
+  rate: 387.2
+- ref: 02.04/iii/d
+  desc: Dismantling stone masonry
+  unit: Cum
+  rate: 366.78
+- ref: 02.04/iii/e
+  desc: Dismantling stone masonry
+  unit: Cum
+  rate: 423.02
+- ref: 02.04/iii/f
+  desc: Dismantling stone masonry
+  unit: Cum
+  rate: 387.2
+- ref: 02.04/v
+  desc: Dismantling upto 1.5m in foundation and/or 1.5m above ground level including
+  unit: cum
+  rate: 2027.17
+- ref: 02.04/vii/a
+  desc: Removing hume pipes class NP-3
+  unit: rm
+  rate: 264.99
+- ref: 02.04/vii/b
+  desc: Removing hume pipes class NP-4
+  unit: rm
+  rate: 358.77
+- ref: 02.04/vii/c
+  desc: Removing hume pipes class NP-5
+  unit: rm
+  rate: 614.08
+- ref: 02.04/viii/a
+  desc: Scarifying including picking up scarified material and stacking of old serviceable
+  unit: sqm
+  rate: 41.43
+- ref: 02.04/viii/b
+  desc: Scarifying including picking up scarified material and stacking of old serviceable
+  unit: sqm
+  rate: 57.31
+- ref: 02.04/viii/d
+  desc: Scarifying including picking up scarified material and stacking of old serviceable
+  unit: sqm
+  rate: 41.53
+- ref: 02.04/viii/e
+  desc: Scarifying including picking up scarified material and stacking of old serviceable
+  unit: sqm
+  rate: 33.99
+- ref: 02.04/viii/f
+  desc: Scarifying including picking up scarified material and stacking of old serviceable
+  unit: sqm
+  rate: 57.08
+- ref: '02.06'
+  desc: Dismantling Guard Rails by manual means and disposal of dismantled material
+  unit: rm
+  rate: 118.94
+- ref: '02.08'
+  desc: Removal of Telephone / Electric Poles including excavation and dismantling of
+  unit: each
+  rate: 258.7
+- ref: 03.01/i/a
+  desc: Earth work in excavation of foundation of structures as per drawing and
+  unit: cum
+  rate: 408.5
+- ref: 03.01/i/b
+  desc: Earth work in excavation of foundation of structures as per drawing and
+  unit: cum
+  rate: 105.88
+- ref: 03.01/ii/a
+  desc: Earth work in excavation of foundation of structures as per drawing and
+  unit: cum
+  rate: 510.6
+- ref: 03.01/ii/b
+  desc: Earth work in excavation of foundation of structures as per drawing and
+  unit: cum
+  rate: 142.33
+- ref: 03.01/iii/a
+  desc: Earth work in excavation of foundation of structures as per drawing and
+  unit: cum
+  rate: 982.17
+- ref: 03.01/iii/b
+  desc: Earth work in excavation of foundation of structures as per drawing and
+  unit: cum
+  rate: 1900.61
+- ref: 03.01/iv/a
+  desc: Earth work in excavation of foundation of structures as per drawing and
+  unit: cum
+  rate: 773.37
+- ref: 03.01/iv/b
+  desc: Earth work in excavation of foundation of structures as per drawing and
+  unit: cum
+  rate: 269.34
+- ref: 03.02/i
+  desc: Earth work in excavation of foundation trenches etc. in drains and channels etc.
+  unit: cum
+  rate: 326.8
+- ref: 03.02/ii/a
+  desc: Earth work in excavation of foundation trenches etc. in drains and channels etc.
+  unit: cum
+  rate: 785.74
+- ref: 03.02/ii/b
+  desc: Earth work in excavation of foundation trenches etc. in drains and channels etc.
+  unit: cum
+  rate: 1520.49
+- ref: 03.02/iii/a
+  desc: Earth work in excavation of foundation trenches etc. in drains and channels etc.
+  unit: cum
+  rate: 1765.25
+- ref: 03.02/iii/b
+  desc: Earth work in excavation of foundation trenches etc. in drains and channels etc.
+  unit: cum
+  rate: 2647.87
+- ref: 03.03/a
+  desc: Filling in foundation trenches as per drawing and Technical specification
+  unit: cum
+  rate: 326.1
+- ref: 03.03/b
+  desc: Filling in foundation trenches as per drawing and Technical specification
+  unit: cum
+  rate: 692.96
+- ref: 03.04/i
+  desc: Earth filling with surplus soil excavated from foundation and taken only from
+  unit: cum
+  rate: 217.49
+- ref: '03.12'
+  desc: Construction of Embankment with Material Obtained from Borrow Pits
+  unit: cum
+  rate: 226.26
+- ref: '03.13'
+  desc: Construction of Embankment with Material Deposited from Roadway Cutting
+  unit: cum
+  rate: 160.2
+- ref: 03.14/Nsc
+  desc: Construction of Subgrade and Earthen Shoulders Construction of subgrade and
+  unit: cum
+  rate: 246.28
+- ref: '03.14'
+  desc: Construction of Subgrade and Earthen Shoulders Construction of subgrade and
+  unit: cum
+  rate: 312.34
+- ref: '03.15'
+  desc: Compacting original ground supporting subgrade Loosening of the ground upto a
+  unit: cum
+  rate: 86.65
+- ref: '03.16'
+  desc: Compacting original ground supporting embankment Loosening, leveling and
+  unit: cum
+  rate: 42.0
+- ref: '03.17'
+  desc: Stripping and Storing Top Soil Stripping, storing of top soil by road side at 15 m
+  unit: cum
+  rate: 302.68
+- ref: '03.19'
+  desc: Turfing with Sods Furnishing and laying of the live sods of perennial turf forming
+  unit: sqm
+  rate: 61.87
+- ref: '03.31'
+  desc: Excavation in Hill Area in Soil by Mechanical Means Excavation in soil in hilly area
+  unit: cum
+  rate: 211.39
+- ref: '03.32'
+  desc: Excavation in Hilly Area in Ordinary Rock by Mechanical Means not Requiring
+  unit: cum
+  rate: 304.56
+- ref: '03.33'
+  desc: Excavation in Hilly Areas in Hard Rock Requiring Blasting Excavation in hilly areas
+  unit: cum
+  rate: 423.1
+- ref: 04.01/i
+  desc: Sub-base with Close Graded Material (Table:- 400-1)
+  unit: Cum
+  rate: 2949.87
+- ref: 04.01/ii
+  desc: Sub-base with Close Graded Material (Table:- 400-1)
+  unit: Cum
+  rate: 2893.0
+- ref: 04.01/Nsc1
+  desc: Sub-base with Close Graded Material (Table:- 400-1)
+  unit: Cum
+  rate: 2997.0
+- ref: 04.02/i
+  desc: Sub-base with Close Graded Material (Table:- 400-1)
+  unit: Cum
+  rate: 2413.12
+- ref: 04.02/ii
+  desc: Sub-base with Close Graded Material (Table:- 400-1)
+  unit: Cum
+  rate: 2356.25
+- ref: 04.03/i
+  desc: Granular Sub-Base with Coarse Graded Material ( Table:- 400- 2) Construction of
+  unit: Cum
+  rate: 2285.3
+- ref: 04.03/ii
+  desc: Granular Sub-Base with Coarse Graded Material ( Table:- 400- 2) Construction of
+  unit: Cum
+  rate: 2230.59
+- ref: '04.04'
+  desc: Granular Sub-Base with Naturally Occuring Sand Gravel Material Providing,
+  unit: Cum
+  rate: 782.55
+- ref: 04.06/a
+  desc: Lime Stabilisation for Improving Subgrade (Laying and spreading available soil in
+  unit: Cum
+  rate: 1652.44
+- ref: 04.06/b
+  desc: Lime Stabilisation for Improving Subgrade (Laying and spreading available soil in
+  unit: Cum
+  rate: 1662.67
+- ref: 05.01/b/a
+  desc: WBM/Providing, laying, spreading and compacting stone aggregate of specific
+  unit: cum
+  rate: 2216.15
+- ref: '05.02'
+  desc: Wet Mix Macadam (Providing, laying, spreading and compacting graded stone
+  unit: Cum
+  rate: 2965.34
+- ref: '05.03'
+  desc: Construction of footpath/separator by providing a 150 mm compacted granular
+  unit: sqm
+  rate: 1374.51
+- ref: 06.01/a
+  desc: Prime coat (Providing and applying primer coat with bitumen emulsion on
+  unit: sqm
+  rate: 57.54
+- ref: 06.01/b
+  desc: Prime coat (Providing and applying primer coat with bitumen emulsion on
+  unit: sqm
+  rate: 97.04
+- ref: 06.02/i
+  desc: Tack coat Providing and applying tack coat with bitumen emulsion using
+  unit: sqm
+  rate: 15.63
+- ref: 06.02/ii
+  desc: Tack coat Providing and applying tack coat with bitumen emulsion using
+  unit: sqm
+  rate: 17.16
+- ref: 06.02/iii
+  desc: Tack coat Providing and applying tack coat with bitumen emulsion using
+  unit: sqm
+  rate: 22.22
+- ref: 06.06/i
+  desc: Dense Graded Bituminous Macadam (Providing and laying dense bituminous
+  unit: cum
+  rate: 10661.33
+- ref: 06.06/ii
+  desc: Dense Graded Bituminous Macadam (Providing and laying dense bituminous
+  unit: cum
+  rate: 10707.15
+- ref: 06.08/i/a
+  desc: Bituminous Concrete (Providing and laying bituminous concrete with 40-600 TPH
+  unit: cum
+  rate: 12064.76
+- ref: 06.08/i/b
+  desc: Bituminous Concrete (Providing and laying bituminous concrete with 40-600 TPH
+  unit: cum
+  rate: 12622.49
+- ref: 06.08/i/c
+  desc: Bituminous Concrete (Providing and laying bituminous concrete with 40-600 TPH
+  unit: cum
+  rate: 15913.73
+- ref: 06.08/ii/a
+  desc: Bituminous Concrete (Providing and laying bituminous concrete with 40-600 TPH
+  unit: cum
+  rate: 11950.36
+- ref: 06.08/ii/b
+  desc: Bituminous Concrete (Providing and laying bituminous concrete with 40-600 TPH
+  unit: cum
+  rate: 15599.71
+- ref: 06.08/ii/c
+  desc: Bituminous Concrete (Providing and laying bituminous concrete with 40-600 TPH
+  unit: cum
+  rate: 15898.91
+- ref: 06.10/A
+  desc: Open - Graded Premix Surfacing
+  unit: Sqm
+  rate: 149.23
+- ref: 06.10/C
+  desc: Open - Graded Premix Surfacing
+  unit: Sqm
+  rate: 183.17
+- ref: 06.12/I
+  desc: Providing and laying seal coat sealing in the voids in a bituminous surface laid to
+  unit: sqm
+  rate: 67.22
+- ref: 06.12/II
+  desc: Providing and laying seal coat sealing in the voids in a bituminous surface laid to
+  unit: sqm
+  rate: 53.67
+- ref: '06.16'
+  desc: Mastic Asphalt (Providing and laying 25 mm thick mastic asphalt wearing course
+  unit: sqm
+  rate: 1182.63
+- ref: '08.01'
+  desc: Precast Cement concrete M20 Kerb including fixing at site
+  unit: rm
+  rate: 622.79
+- ref: 08.02/a
+  desc: Reinforced cement concrete M15 kilometer stone of standard design fixed in
+  unit: each
+  rate: 4556.84
+- ref: 08.02/b
+  desc: Reinforced cement concrete M15 kilometer stone of standard design fixed in
+  unit: each
+  rate: 2676.24
+- ref: 08.02/nsc
+  desc: M15 stone of standard design fixed in Position including painting and painting
+  unit: each
+  rate: 2269.0
+- ref: '08.04'
+  desc: Reinforced Cement Concrete M15 Boundary pillars of standard design,fixed in
+  unit: each
+  rate: 843.03
+- ref: '08.05'
+  desc: Painting two coat after filling the surface with synthetic enamel paint in all
+  unit: sqm
+  rate: 93.41
+- ref: '08.06'
+  desc: Painting on Steel Surfaces Providing and applying two coats of ready mix paint of
+  unit: sqm
+  rate: 85.06
+- ref: 08.11/i
+  desc: Retro- reflectorised Traffic signs Providing and fixing of retro- reflectorised
+  unit: each
+  rate: 4931.35
+- ref: 08.11/ii
+  desc: Retro- reflectorised Traffic signs Providing and fixing of retro- reflectorised
+  unit: each
+  rate: 3621.96
+- ref: 08.11/iii
+  desc: Retro- reflectorised Traffic signs Providing and fixing of retro- reflectorised
+  unit: each
+  rate: 4440.8
+- ref: 08.11/iv
+  desc: Retro- reflectorised Traffic signs Providing and fixing of retro- reflectorised
+  unit: each
+  rate: 5706.23
+- ref: 08.11/v
+  desc: Retro- reflectorised Traffic signs Providing and fixing of retro- reflectorised
+  unit: each
+  rate: 4249.15
+- ref: 08.11/vi
+  desc: Retro- reflectorised Traffic signs Providing and fixing of retro- reflectorised
+  unit: each
+  rate: 5200.94
+- ref: 08.11/vii
+  desc: Retro- reflectorised Traffic signs Providing and fixing of retro- reflectorised
+  unit: each
+  rate: 8165.25
+- ref: '08.12'
+  desc: Direction and Place Identification signs upto 0.9 sqm size board. (Providing and
+  unit: sqm
+  rate: 12223.04
+- ref: '08.13'
+  desc: Direction and Place Identification signs with size more than 0.9 sqm size board.
+  unit: sqm
+  rate: 12831.4
+- ref: '08.14'
+  desc: Road Marking with Hot Applied Thermoplastic Compound with Reflectorising
+  unit: sqm
+  rate: 1002.14
+- ref: 08.15/a
+  desc: Delineators (Supplying and installation of delineators (road way indicators,
+  unit: Nos
+  rate: 296.53
+- ref: 08.15/b
+  desc: Delineators (Supplying and installation of delineators (road way indicators,
+  unit: Nos
+  rate: 545.5
+- ref: 08.15/c/v
+  desc: Road Delineators (Supplying and installation of delineators (road way indicators,
+  unit: each
+  rate: 1063.19
+- ref: 08.15/f/iii
+  desc: Delineators (Supplying and installation of delineators (road way indicators,
+  unit: Piece
+  rate: 3078.32
+- ref: 08.17/nsc
+  desc: RCC Crash Barrier
+  unit: m
+  rate: 6947.0
+- ref: 08.18/A/a
+  desc: Metal Beam Crash Barrier
+  unit: Rm
+  rate: 2757.81
+- ref: 08.18/A/b
+  desc: Metal Beam Crash Barrier
+  unit: Rm
+  rate: 3334.08
+- ref: 08.18/A/c
+  desc: Metal Beam Crash Barrier
+  unit: Rm
+  rate: 3591.2
+- ref: '08.19'
+  desc: Cable Duct Accross the Road
+  unit: m
+  rate: 3039.0
+- ref: 08.20/ii
+  desc: Road Markers/Road stud with lense reflector Providing & fixing of road stud
+  unit: nos
+  rate: 383.64
+- ref: 08.21/i
+  desc: Road Markers/Road stud with lense reflector Providing & fixing of road stud
+  unit: nos
+  rate: 2595.21
+- ref: '08.22'
+  desc: Lighting on BridgesProviding & fixing lighting on Bridges, mounted on steel
+  unit: nos
+  rate: 21165.02
+- ref: 09.01/nsc1
+  desc: Laying Reinforced Cement Concrete Pipe NP4 / Prestressed Concrete Pipe on
+  unit: Rm
+  rate: 11638.0
+- ref: 10.02/Nsc
+  desc: Plain cement concrete M-15 mix with stone aggregate 20mm. Nominal size
+  unit: cum
+  rate: 7496.35
+- ref: 10.06/a
+  desc: Steel reinforcement for R.C.C. works including bending, binding and placing in
+  unit: Ton
+  rate: 72983.59
+- ref: 10.06/b
+  desc: Steel reinforcement for R.C.C. works including bending, binding and placing in
+  unit: Ton
+  rate: 72983.59
+- ref: '10.11'
+  desc: Random rubble masonary (uncoursed) in cement sand mortar 1:3 in foundation
+  unit: cum
+  rate: 5662.85
+- ref: '10.16'
+  desc: Cement Plaster 12mm Thick in Cement Morter 1:3
+  unit: sqm
+  rate: 223.49
+- ref: '10.19'
+  desc: Dry Boulder pitching
+  unit: cum
+  rate: 1701.75
+- ref: 10.20/a
+  desc: Providing and filling in foundation trenches and at the back of abutments, wing
+  unit: cum
+  rate: 785.5
+- ref: 10.20/b
+  desc: Providing and filling in foundation trenches and at the back of abutments, wing
+  unit: cum
+  rate: 1174.31
+- ref: 10.20/c
+  desc: Providing and filling in foundation trenches and at the back of abutments, wing
+  unit: cum
+  rate: 1157.28
+- ref: '10.20'
+  desc: Plain cement concrete M-15 mix with stone aggregate 20mm. Nominal size
+  unit: cum
+  rate: 7496.35
+- ref: 10.23/a
+  desc: Reinforced Cement Concrete M-30 Mixed with Stone aggregate 20 mm nominal
+  unit: cum
+  rate: 14404.16
+- ref: 10.23/b
+  desc: Reinforced Cement Concrete M-30 Mixed with Stone aggregate 20 mm nominal
+  unit: cum
+  rate: 14404.16
+- ref: 10.24/a
+  desc: Laying Reinforced Cement Concrete Pipe(Hume Pipe)/Prestressed Concrete Pipe
+  unit: m
+  rate: 711.07
+- ref: 10.24/b
+  desc: Laying Reinforced Cement Concrete Pipe(Hume Pipe)/Prestressed Concrete Pipe
+  unit: m
+  rate: 877.98

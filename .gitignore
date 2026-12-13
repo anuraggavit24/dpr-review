@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# node
+frontend/node_modules/
+frontend/dist/
+
+# generated data (reproducible from seeds) and real DPR PDFs (do not redistribute)
+data/reviews/
+data/cache/
+data/bench/
+data/samples/
+data/real/
+data/calibration.json

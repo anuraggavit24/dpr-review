@@ -1,0 +1,150 @@
+# Completeness rules: which chapters a DPR must contain.
+#
+# Every rule starts as verified: false. Flip it to true only after a highway
+# engineer has checked the requirement against the actual text of the source
+# document (clause and page). The dashboard shows unverified rules with a
+# badge so nobody mistakes them for validated requirements.
+#
+# `synonyms` drive the deterministic section detector in dpr/ingest/__init__.py.
+# Matching is case-insensitive, on short heading-like lines only, and pages
+# that look like a table of contents are ignored.
+# A heading alone does not satisfy a rule: the text under it must have at least
+# `min_words` words (default 25) and contain one of `content_terms`. An empty
+# stub chapter is flagged, not passed.
+
+default_source:
+  code: "NHAI/NHIDCL standard DPR consultancy RFP"
+  edition: "Appendix VII"
+  clause: "DPR stage checklists (Stage 2 Feasibility, Stage 4 DPR)"
+  verified: false
+
+required_sections:
+  - key: executive_summary
+    content_terms: ["project", "km", "cost"]
+    title: Executive summary
+    stages: [feasibility, dpr]
+    severity: minor
+    synonyms: ["executive summary"]
+    request: "Provide the executive summary chapter."
+
+  - key: traffic_survey
+    content_terms: ["traffic", "vehicle", "count"]
+    title: Traffic surveys (classified volume counts)
+    stages: [feasibility, dpr]
+    severity: major
+    synonyms: ["traffic survey", "traffic surveys", "classified volume count", "traffic studies", "traffic study"]
+    source: {code: "IRC:SP:19", edition: "2001", clause: "Traffic surveys (clause no. to verify)", verified: false}
+    request: "Provide the classified traffic volume count survey."
+
+  - key: axle_load_survey
+    content_terms: ["axle", "load", "vdf", "damage"]
+    title: Axle load survey
+    stages: [dpr]
+    severity: major
+    synonyms: ["axle load survey", "axle load spectrum", "vehicle damage factor"]
+    request: "Provide the axle load survey; the VDF used for pavement design must come from it."
+
+  - key: traffic_projection
+    content_terms: ["growth", "traffic", "msa", "projection", "design"]
+    title: Traffic projections (20-year horizon)
+    stages: [feasibility, dpr]
+    severity: major
+    synonyms: ["traffic projection", "traffic forecast", "traffic growth", "projected traffic"]
+    request: "Provide the traffic projection chapter with growth rates."
+
+  - key: geotechnical_investigation
+    content_terms: ["soil", "cbr", "sample", "subgrade", "test"]
+    title: Geotechnical / soil investigation
+    stages: [dpr]
+    severity: major
+    synonyms: ["geotechnical investigation", "soil investigation", "geotechnical investigations", "subgrade investigation", "material investigation", "material investigations", "materials investigation", "soil and material", "sub-soil investigation"]
+    source: {code: "NHAI/NHIDCL standard DPR consultancy RFP", edition: "Appendix VII", clause: "Stage 4: geotechnical investigation per IRC:78", verified: false}
+    request: "Provide the geotechnical investigation report."
+
+  - key: geometric_design
+    content_terms: ["speed", "radius", "gradient", "curve", "width"]
+    title: Geometric design
+    stages: [feasibility, dpr]
+    severity: major
+    synonyms: ["geometric design", "design standards", "alignment design", "highway design"]
+    request: "Provide the geometric design chapter."
+
+  - key: pavement_design
+    content_terms: ["pavement", "msa", "cbr", "layer", "thickness"]
+    title: Pavement design
+    stages: [feasibility, dpr]
+    severity: critical
+    synonyms: ["pavement design", "design of pavement", "pavement composition", "flexible pavement"]
+    source: {code: "IRC:SP:19", edition: "2001", clause: "Pavement design chapter, designed to IRC:37 (clause no. to verify)", verified: false}
+    request: "Provide the pavement design chapter with design MSA and layer thicknesses."
+
+  - key: drainage_structures
+    content_terms: ["drain", "culvert", "flood", "bridge", "discharge"]
+    title: Drainage, culverts and bridges
+    stages: [dpr]
+    severity: major
+    synonyms: ["drainage and cross drainage", "cross drainage", "drainage design", "drainage system", "culverts and bridges", "bridges and structures"]
+    request: "Provide the drainage and structures chapter."
+
+  - key: environmental_screening
+    content_terms: ["forest", "wildlife", "eco", "environment", "sanctuary", "clearance"]
+    title: Environmental and forest screening
+    stages: [feasibility, dpr]
+    severity: critical
+    synonyms: ["environmental screening", "environment impact", "environmental impact", "environmental and social", "environment and social", "forest clearance"]
+    source: {code: "MoRTH DPR-consultant rating concept", edition: "draft", clause: "Deficiency: failure to identify forest / wildlife / eco-sensitive zones", verified: false}
+    request: "Provide the environmental screening chapter, declaring forest, wildlife and eco-sensitive areas crossed."
+
+  - key: land_acquisition
+    content_terms: ["land", "hectare", "village", "acquisition", "right of way"]
+    title: Land acquisition
+    stages: [feasibility, dpr]
+    severity: major
+    synonyms: ["land acquisition", "land plan", "right of way", "row requirement"]
+    request: "Provide the land acquisition chapter."
+
+  - key: utility_relocation
+    content_terms: ["utility", "utilities", "electric", "telecom", "pipeline", "shifting"]
+    title: Utility relocation
+    stages: [dpr]
+    severity: minor
+    synonyms: ["utility relocation", "utility shifting", "shifting of utilities", "utilities", "relocation of utilities"]
+    source: {code: "NHAI/NHIDCL standard DPR consultancy RFP", edition: "Appendix VII", clause: "Stage 4: utility relocation", verified: false}
+    request: "Provide the utility relocation plan."
+
+  - key: cost_estimate
+    content_terms: ["cost", "crore", "bill", "amount", "total"]
+    title: Cost estimate (latest SoR)
+    stages: [feasibility, dpr]
+    severity: critical
+    synonyms: ["cost estimate", "cost estimates", "abstract of cost", "project cost"]
+    source: {code: "NHAI/NHIDCL standard DPR consultancy RFP", edition: "Appendix VII", clause: "Stage 4: project costing per latest Schedule of Rates", verified: false}
+    request: "Provide the cost estimate with abstract of cost."
+
+  - key: economic_analysis
+    content_terms: ["eirr", "economic", "benefit", "cost"]
+    title: Economic analysis
+    stages: [feasibility, dpr]
+    severity: major
+    synonyms: ["economic analysis", "economic evaluation", "economic and financial analysis", "economic & financial analysis", "financial analysis", "economic appraisal"]
+    source: {code: "IRC:SP:30", edition: "2009", clause: "Economic evaluation (clause no. to verify)", verified: false}
+    request: "Provide the economic analysis with EIRR."
+
+  - key: boq
+    content_terms: ["quantity", "rate", "amount", "unit"]
+    title: Bill of quantities
+    stages: [dpr]
+    severity: critical
+    synonyms: ["bill of quantities", "bill of quantity"]
+    request: "Provide the bill of quantities."
+
+  - key: road_safety_audit
+    content_terms: ["safety", "audit", "hazard", "irc:sp:88", "recommend"]
+    title: Road safety audit (DPR stage)
+    stages: [dpr]
+    severity: major
+    synonyms: ["road safety audit", "safety audit", "road safety"]
+    source: {code: "MoRTH circular / IRC:SP:88", edition: "2018 circular; SP:88-2010", clause: "Road safety audit mandatory at DPR stage for new roads >= 5 km", verified: false}
+    valid_from: "2018-01-01"
+    applies_when: {project_type: [new], min_length_km: 5}
+    request: "Provide the DPR-stage road safety audit report per IRC:SP:88."

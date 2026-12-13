@@ -1,0 +1,92 @@
+# Integrity rules: is the document what it appears to be?
+# Evidence comes from the sanitiser (dpr/ingest/sanitise.py) and the extractor,
+# never from the uploader.
+
+rules:
+  - id: IN-HIDDEN
+    impl: integrity_issue
+    check: integrity
+    title: No hidden values (white, microscopic, off-page or background-coloured numbers)
+    severity: critical
+    source: {code: "Document integrity", edition: "n/a", clause: "Text a reviewer cannot see must not reach the checker", verified: true}
+    params: {kinds: [hidden_text], decision: flag}
+
+  - id: IN-HIDDEN-WORDS
+    impl: integrity_issue
+    check: integrity
+    title: No hidden words (text a reviewer cannot see)
+    severity: major
+    source: {code: "Document integrity", edition: "n/a", clause: "Invisible text without values (often spreadsheet export debris)", verified: true}
+    params: {kinds: [hidden_words], decision: review}
+
+  - id: IN-WHITEOUT
+    impl: integrity_issue
+    check: integrity
+    title: No printed value painted over and retyped (PDF-editor alteration)
+    severity: critical
+    source: {code: "Document integrity", edition: "n/a", clause: "White box over original text + new text on top", verified: true}
+    params: {kinds: [whiteout], decision: flag}
+
+  - id: IN-PACKAGE
+    impl: integrity_issue
+    check: integrity
+    title: Every page belongs to this package
+    severity: major
+    source: {code: "Document integrity", edition: "n/a", clause: "Pages headed with another package number", verified: true}
+    params: {kinds: [package_mismatch], decision: review}
+
+  - id: IN-INJECT
+    impl: integrity_issue
+    check: integrity
+    title: No instructions addressed to the automated reviewer
+    severity: critical
+    source: {code: "Document integrity", edition: "n/a", clause: "Prompt-injection text in a DPR", verified: true}
+    params: {kinds: [injection], decision: flag}
+
+  - id: IN-RENDER
+    impl: integrity_issue
+    check: integrity
+    title: No invisible text rendering mode
+    severity: major
+    source: {code: "Document integrity", edition: "n/a", clause: "PDF text render mode 3 (invisible)", verified: true}
+    params: {kinds: [render_mode], decision: flag}
+
+  - id: IN-COVERED
+    impl: integrity_issue
+    check: integrity
+    title: No text painted over by images
+    severity: major
+    source: {code: "Document integrity", edition: "n/a", clause: "Text hidden under an image", verified: true}
+    params: {kinds: [covered_text], decision: review}
+
+  - id: IN-OCR
+    impl: integrity_issue
+    check: integrity
+    title: Text layer matches what is printed (OCR cross-check)
+    severity: major
+    source: {code: "Document integrity", edition: "n/a", clause: "Text layer vs rendered page", verified: true}
+    params: {kinds: [ocr_mismatch], decision: review}
+
+  - id: IN-SCANNED
+    impl: scanned_pages
+    check: integrity
+    title: Document is machine-readable
+    severity: major
+    source: {code: "Submission requirement (proposed)", edition: "n/a", clause: "DPR volumes must be searchable PDFs", verified: false}
+    params: {flag_ratio: 0.10}
+    request: "Resubmit as a searchable (text) PDF; scanned pages cannot be checked."
+
+  - id: IN-COVERAGE
+    impl: integrity_issue
+    check: integrity
+    title: Every relevant page reached the extractor
+    severity: major
+    source: {code: "Pipeline coverage", edition: "n/a", clause: "Routing overflow / truncated pages", verified: true}
+    params: {kinds: [routing_overflow, truncated], decision: review}
+
+  - id: IN-PROVENANCE
+    impl: provenance
+    check: integrity
+    title: Values extracted from the source document
+    severity: major
+    source: {code: "Pipeline provenance", edition: "n/a", clause: "Uploaded JSON is not evidence", verified: true}

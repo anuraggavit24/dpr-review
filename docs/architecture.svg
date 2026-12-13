@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 870" width="1400" height="870" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a3530"/>
+    </marker>
+    <marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a8f84"/>
+    </marker>
+    <style>
+      .t  { font-size: 19px; font-weight: 700; fill: #1f1b17; }
+      .s  { font-size: 14px; fill: #3a3530; }
+      .xs { font-size: 12.5px; fill: #5a524a; }
+      .lab{ font-size: 12px; font-weight: 700; letter-spacing: 1.5px; fill: #8a7f74; }
+      .box{ fill: #fffdf8; stroke: #3a3530; stroke-width: 1.6; }
+      .ai { fill: #fff3e3; stroke: #c2620c; stroke-width: 2; }
+      .det{ fill: #eef3e8; stroke: #4d6b2e; stroke-width: 2; }
+      .sec{ fill: #fbeceb; stroke: #a8322a; stroke-width: 2; }
+      .side{ fill: #f4f1ec; stroke: #9a8f84; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .ln { stroke: #3a3530; stroke-width: 2; fill: none; }
+      .lnd{ stroke: #9a8f84; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="870" fill="#f8f5ef"/>
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f1b17">DPR Review: architecture</text>
+  <text x="40" y="80" class="s">AI proposes, algorithms decide. The LLM only reads; every pass / flag decision is deterministic, cited to a PDF page and an IRC clause.</text>
+
+  <!-- lane labels -->
+  <text x="40" y="128" class="lab">1  INPUT</text>
+  <text x="300" y="128" class="lab">2  INGEST &amp; FORENSICS</text>
+  <text x="640" y="128" class="lab">3  EXTRACT (LLM)</text>
+  <text x="640" y="398" class="lab">4  GROUND &amp; TRUST BOUNDARY</text>
+  <text x="980" y="128" class="lab">5  RULE ENGINE (DETERMINISTIC)</text>
+
+  <!-- 1 input -->
+  <rect x="40" y="145" width="220" height="250" rx="10" class="box"/>
+  <text x="60" y="178" class="t">DPR package</text>
+  <text x="60" y="206" class="s">Main report (PDF)</text>
+  <text x="60" y="230" class="s">Cost estimate / BOQ volume</text>
+  <text x="60" y="254" class="s">Design &amp; traffic chapters</text>
+  <text x="60" y="278" class="s">Scanned or text PDFs,</text>
+  <text x="60" y="298" class="s">up to 3,000 pages</text>
+  <text x="60" y="336" class="xs">Report date + carriageway</text>
+  <text x="60" y="354" class="xs">confirmed by reviewer</text>
+  <text x="60" y="372" class="xs">(context fields)</text>
+
+  <!-- 2 ingest -->
+  <rect x="300" y="145" width="300" height="440" rx="10" class="sec"/>
+  <text x="320" y="178" class="t">Sanitising ingest</text>
+  <text x="320" y="202" class="xs">pdfplumber + pdfminer draw-order hooks</text>
+  <text x="320" y="236" class="s">Hidden text: white-on-white, &lt;1.6 pt,</text>
+  <text x="320" y="256" class="s">off-page, invisible render mode</text>
+  <text x="320" y="286" class="s">White-out forgery: box over a printed</text>
+  <text x="320" y="306" class="s">value, new value typed on top</text>
+  <text x="320" y="336" class="s">Prompt-injection scan (pages poisoned</text>
+  <text x="320" y="356" class="s">for the LLM, flagged for the human)</text>
+  <text x="320" y="386" class="s">Package consistency: pages spliced</text>
+  <text x="320" y="406" class="s">from another package</text>
+  <text x="320" y="436" class="s">Scanned-page / OCR-layer detection</text>
+  <text x="320" y="466" class="s">Section detector: chapter present</text>
+  <text x="320" y="486" class="s">AND has real content (not a stub)</text>
+  <text x="320" y="530" class="xs">Output: clean text per page +</text>
+  <text x="320" y="548" class="xs">integrity evidence (page, old/new value)</text>
+
+  <!-- 3 extract -->
+  <rect x="640" y="145" width="300" height="225" rx="10" class="ai"/>
+  <text x="660" y="178" class="t">Schema extraction</text>
+  <text x="660" y="202" class="xs">Gemini / Grok, schema-enforced JSON</text>
+  <text x="660" y="236" class="s">Section-anchored page routing</text>
+  <text x="660" y="260" class="s">Fixed DPRData schema: traffic,</text>
+  <text x="660" y="280" class="s">pavement, geometry, BOQ, abstract</text>
+  <text x="660" y="310" class="s">Every value carries its page number</text>
+  <text x="660" y="344" class="xs">The LLM never decides pass / fail</text>
+
+  <!-- 4 ground -->
+  <rect x="640" y="415" width="300" height="170" rx="10" class="box"/>
+  <text x="660" y="448" class="t">Grounding</text>
+  <text x="660" y="476" class="s">Value must appear on its cited page,</text>
+  <text x="660" y="496" class="s">else marked ungrounded</text>
+  <text x="660" y="526" class="s">Server resets trust fields on upload</text>
+  <text x="660" y="556" class="xs">Ungrounded values cap at "review"</text>
+
+  <!-- 5 rules -->
+  <rect x="980" y="145" width="380" height="440" rx="10" class="det"/>
+  <text x="1000" y="178" class="t">YAML rules, versioned by IRC edition</text>
+  <text x="1000" y="202" class="xs">edition chosen by the report's date; backdating checked</text>
+  <text x="1000" y="238" class="s"><tspan font-weight="700">Completeness</tspan>  required chapters by stage</text>
+  <text x="1000" y="266" class="s"><tspan font-weight="700">Arithmetic</tspan>  qty x rate, bill totals, abstract,</text>
+  <text x="1000" y="286" class="s">lump sums, rounding-bias sign test</text>
+  <text x="1000" y="314" class="s"><tspan font-weight="700">Cross-section</tspan>  MSA recomputed (IRC:37),</text>
+  <text x="1000" y="334" class="s">pavement vs traffic across volumes</text>
+  <text x="1000" y="362" class="s"><tspan font-weight="700">Limits</tspan>  curve radius (IRC:73), widths</text>
+  <text x="1000" y="390" class="s"><tspan font-weight="700">Plausibility</tspan>  VDF, growth, CBR, design</text>
+  <text x="1000" y="410" class="s">life, 20 msa minimum (IRC:SP:73)</text>
+  <text x="1000" y="438" class="s"><tspan font-weight="700">Rates</tspan>  BOQ + printed SoR vs official SoR</text>
+  <text x="1000" y="466" class="s"><tspan font-weight="700">Integrity</tspan>  hidden text, white-out,</text>
+  <text x="1000" y="486" class="s">injection, splice, coverage</text>
+  <text x="1000" y="530" class="xs">Tolerances derived from print precision;</text>
+  <text x="1000" y="548" class="xs">thresholds calibrated on DPR-Bench</text>
+
+  <!-- 6 decision -->
+  <text x="980" y="628" class="lab">6  DECISION</text>
+  <rect x="980" y="645" width="380" height="120" rx="10" class="box"/>
+  <rect x="1000" y="670" width="100" height="34" rx="6" fill="#a8322a"/>
+  <text x="1050" y="693" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">FLAG</text>
+  <rect x="1115" y="670" width="110" height="34" rx="6" fill="#c2620c"/>
+  <text x="1170" y="693" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">REVIEW</text>
+  <rect x="1240" y="670" width="100" height="34" rx="6" fill="#4d6b2e"/>
+  <text x="1290" y="693" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">PASS</text>
+  <text x="1000" y="732" class="s">Each finding: PDF page, rule clause,</text>
+  <text x="1000" y="752" class="s">computed vs stated value</text>
+
+  <!-- 7 outputs -->
+  <text x="300" y="628" class="lab">7  OUTPUT</text>
+  <rect x="300" y="645" width="640" height="120" rx="10" class="box"/>
+  <text x="320" y="678" class="t">Reviewer workspace</text>
+  <text x="320" y="704" class="s">FastAPI + React: findings list, click-through to the PDF page,</text>
+  <text x="320" y="724" class="s">reviewer confirms context fields, exportable report</text>
+  <text x="320" y="750" class="xs">Hash-chained audit log  |  token auth  |  upload / page limits</text>
+
+  <!-- side: bench + red team -->
+  <rect x="40" y="430" width="220" height="335" rx="10" class="side"/>
+  <text x="60" y="462" class="t">Proof loop</text>
+  <text x="60" y="490" class="s">DPR-Bench: 3,000</text>
+  <text x="60" y="510" class="s">synthetic DPRs,</text>
+  <text x="60" y="530" class="s">26 planted fault types</text>
+  <text x="60" y="560" class="s">Red team: 35 attacks</text>
+  <text x="60" y="590" class="s">32 real DPRs,</text>
+  <text x="60" y="610" class="s">6,400+ pages</text>
+  <text x="60" y="640" class="s">10 forgeries on real</text>
+  <text x="60" y="660" class="s">PDFs: 9 caught</text>
+  <text x="60" y="700" class="xs">Feeds calibrated</text>
+  <text x="60" y="718" class="xs">thresholds and</text>
+  <text x="60" y="736" class="xs">regression tests</text>
+
+  <!-- arrows -->
+  <path d="M260,270 L298,270" class="ln" marker-end="url(#ar)"/>
+  <path d="M600,257 L638,257" class="ln" marker-end="url(#ar)"/>
+  <path d="M900,370 L900,413" class="ln" marker-end="url(#ar)"/>
+  <path d="M940,500 L978,500" class="ln" marker-end="url(#ar)"/>
+  <path d="M600,540 L620,540 L620,600 L960,600 L960,540 L978,540" class="ln" marker-end="url(#ar)"/>
+  <text x="640" y="618" class="xs">integrity evidence bypasses the LLM</text>
+  <path d="M1170,585 L1170,643" class="ln" marker-end="url(#ar)"/>
+  <path d="M980,705 L942,705" class="ln" marker-end="url(#ar)"/>
+  <path d="M260,560 L278,560 L278,820 L1170,820 L1170,767" class="lnd" marker-end="url(#ard)"/>
+  <text x="560" y="840" class="xs">thresholds calibrated, every rule regression-tested on planted faults</text>
+</svg>

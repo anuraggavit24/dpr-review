@@ -1,0 +1,114 @@
+# Plausibility rules: are the DPR's INPUTS believable?
+#
+# Consistency checks cannot catch a lie that adds up (understate VDF and growth,
+# recompute MSA honestly from them, and everything agrees). These rules bound
+# the inputs themselves. Below a floor that favours a cheaper design -> flag
+# (the consultant must justify it with survey data). Odd in the other
+# direction -> review.
+#
+# ALL VALUES ARE THE TEAM'S READING, verified: false. In particular the VDF
+# table is the IRC:37-2001 indicative table as we recall it; the floor factor
+# 0.6 and the growth floor are team choices, not code values. A highway
+# engineer must confirm or replace them.
+
+rules:
+  - id: PL-VDF
+    impl: vdf_plausible
+    check: plausibility
+    title: VDF not implausibly low for the commercial traffic level
+    severity: critical
+    source: {code: "IRC:37", edition: "2001", clause: "Indicative VDF values (table; clause no. to verify)", verified: false}
+    params:
+      floor_factor: 0.6      # flag below 60% of the indicative value
+      ceiling: 12.0          # review above this
+      # (max CVPD of band, plain/rolling VDF, hilly VDF)
+      bands: [[150, 1.5, 0.5], [1500, 3.5, 1.5], [1000000000000, 4.5, 2.5]]
+    request: "Justify the adopted VDF with the axle load survey results."
+
+  - id: PL-GROWTH
+    impl: input_range
+    check: plausibility
+    title: Traffic growth rate within a plausible range
+    severity: major
+    source: {code: "Team threshold", edition: "n/a", clause: "Growth below 5% p.a. needs survey-based justification (team choice; confirm with IRC:108 / MoRTH practice)", verified: false}
+    params: {path: "traffic.growth_rate_pct", min: 5.0, max: 12.0, below: flag, above: review}
+    request: "Justify the growth rate with historical traffic / elasticity analysis."
+
+  - id: PL-SPLIT
+    impl: input_range
+    check: plausibility
+    title: Directional split between 0.5 and 0.7
+    severity: major
+    source: {code: "Definition", edition: "n/a", clause: "Share of the heavier direction cannot be below 0.5", verified: true}
+    params: {path: "traffic.directional_split", min: 0.5, max: 0.7, below: flag, above: review}
+
+  - id: PL-CBR
+    impl: input_range
+    check: plausibility
+    title: Design CBR within a plausible range
+    severity: major
+    source: {code: "Team threshold", edition: "n/a", clause: "Design CBR above 15% is unusual for subgrade; needs test results", verified: false}
+    params: {path: "pavement.design_cbr", min: 2.0, max: 15.0, below: review, above: flag}
+    request: "Provide the CBR test results behind the design CBR."
+
+  - id: PL-LIFE-2001
+    impl: input_range
+    check: plausibility
+    title: Pavement design life not below the code minimum
+    severity: critical
+    source: {code: "IRC:37", edition: "2001", clause: "Design life (clause no. to verify)", verified: false}
+    valid_from: "2001-01-01"
+    valid_to: "2018-12-01"
+    params: {path: "traffic.design_life_years", min: 15, below: flag}
+
+  - id: PL-LIFE-2018
+    impl: input_range
+    check: plausibility
+    title: Pavement design life not below the code minimum
+    severity: critical
+    source: {code: "IRC:37", edition: "2018", clause: "Design period for NH (clause no. to verify)", verified: false}
+    valid_from: "2018-12-01"
+    params: {path: "traffic.design_life_years", min: 20, below: flag}
+
+  - id: PL-SURVEY-YEAR
+    impl: survey_recency
+    check: plausibility
+    title: Traffic survey year consistent with report date
+    severity: major
+    source: {code: "Team threshold", edition: "n/a", clause: "Survey must precede the report and be at most 3 years old", verified: false}
+    params: {max_age_years: 3}
+
+  - id: PL-SPEED
+    impl: design_speed_min
+    check: plausibility
+    title: Design speed not below the NH minimum for the terrain
+    severity: critical
+    source: {code: "IRC:73", edition: "1980", clause: "Design speeds for NH by terrain (ruling / minimum; clause no. to verify)", verified: false}
+    params:
+      # terrain: [ruling, minimum]
+      table: {plain: [100, 80], rolling: [80, 65], mountainous: [50, 40], steep: [40, 30]}
+
+  - id: PL-WIDTH
+    impl: width_consistency
+    check: plausibility
+    title: Carriageway width = lanes x lane width
+    severity: major
+    source: {code: "Internal consistency", edition: "n/a", clause: "Carriageway type vs widths", verified: true}
+    params: {lanes: {"2-lane": 2, "4-lane-divided": 4, "6-lane-divided": 6, "8-lane-divided": 8}, abs_tol_m: 0.25}
+
+  - id: PL-STAGE
+    impl: stage_consistency
+    check: plausibility
+    title: Declared stage matches the document's content
+    severity: critical
+    source: {code: "NHAI/NHIDCL standard DPR consultancy RFP", edition: "Appendix VII", clause: "Stage deliverables (feasibility vs DPR)", verified: false}
+    params: {dpr_markers: ["boq"]}   # feasibility reports legitimately carry axle-load and soil data (NH-4 FR does)
+
+  - id: PL-MIN-MSA-2LANE
+    impl: min_design_msa
+    check: plausibility
+    title: 2-lane NH pavement designed for at least the IRC:SP:73 minimum
+    severity: critical
+    source: {code: "IRC:SP:73", edition: "2015", clause: "Para 5.4.1: minimum design traffic 20 msa (as cited in NHIDCL DPRs; verify)", verified: false}
+    valid_from: "2015-01-01"
+    params: {carriageway: ["2-lane"], min_msa: 20}

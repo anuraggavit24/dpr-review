@@ -1,0 +1,88 @@
+# Arithmetic and pricing rules.
+#
+# Tolerances are ABSOLUTE and derived from how precisely each number is printed
+# (an amount printed to the rupee may be off by 0.5 rupee; an abstract printed
+# in crore to 2 decimals may be off by Rs 50,000). Scores are deviation /
+# allowed rounding, so the rule tolerance is 1.0 everywhere. The old relative
+# tolerances (0.5% per line) were a padding budget: 0.49% on every item passed.
+
+rules:
+  - id: AR-ITEM
+    impl: boq_item_amount
+    check: arithmetic
+    title: BOQ item amount = quantity x rate
+    severity: major
+    source: {code: "Internal consistency", edition: "n/a", clause: "BOQ arithmetic", verified: true}
+    params: {tolerance: 1.0}
+
+  - id: AR-BILL
+    impl: boq_bill_total
+    check: arithmetic
+    title: BOQ bill total = sum of item amounts
+    severity: major
+    source: {code: "Internal consistency", edition: "n/a", clause: "BOQ arithmetic", verified: true}
+    params: {tolerance: 1.0}
+
+  - id: AR-ABSTRACT
+    impl: abstract_vs_boq
+    check: arithmetic
+    title: Cost abstract matches BOQ bill totals (every line, every bill)
+    severity: critical
+    source: {code: "NHAI/NHIDCL standard DPR consultancy RFP", edition: "Appendix VII", clause: "Stage 4: project costing (cross-check abstract vs BOQ)", verified: false}
+    params: {tolerance: 1.0}
+
+  - id: AR-CIVIL
+    impl: civil_cost_sum
+    check: arithmetic
+    title: Civil cost = sum of abstract lines
+    severity: critical
+    source: {code: "Internal consistency", edition: "n/a", clause: "Cost abstract arithmetic", verified: true}
+    params: {tolerance: 1.0}
+
+  - id: AR-PERKM
+    impl: cost_per_km
+    check: arithmetic
+    title: Cost per km = civil cost / length
+    severity: minor
+    source: {code: "Internal consistency", edition: "n/a", clause: "Cost per km", verified: true}
+    params: {tolerance: 1.0}
+
+  - id: AR-BIAS
+    impl: rounding_bias
+    check: arithmetic
+    title: Item rounding residuals are not systematically one-sided
+    severity: minor
+    source: {code: "Statistical test", edition: "n/a", clause: "Sign test on amount - qty x rate residuals", verified: true}
+    params: {min_items: 8, p_value: 0.01, min_share: 0.8}
+
+  - id: AR-LUMPSUM
+    impl: lump_sum_measurable
+    check: arithmetic
+    title: Measurable work is not priced as a lump sum
+    severity: major
+    source: {code: "Team rule (confirm with NHAI DPR checklist)", edition: "n/a", clause: "Quantifiable items must carry quantity and rate", verified: false}
+    params:
+      max_ls_share: 0.05     # review if lump sums exceed 5% of the BOQ
+      measurable_terms: ["macadam", "bituminous", "concrete", "sub-base", "sub base", "subbase", "subgrade",
+                         "embankment", "earthwork", "excavation", "culvert", "bridge", "drain", "kerb",
+                         "crash barrier", "prime coat", "tack coat", "wmm", "dbm", "gsb", "pavement",
+                         "granular", "asphalt", "surfacing", "retaining wall"]
+
+  - id: AR-SOR
+    impl: rate_vs_sor
+    check: arithmetic
+    title: Item rates within the Schedule of Rates band
+    severity: critical
+    source: {code: "Schedule of Rates", edition: "per loaded SoR file", clause: "Stage 4: project costing per latest SoR", verified: false}
+    params: {sor_dir: "dpr/sor"}
+    request: "Load the applicable state SoR (dpr/sor/*.yaml) so rates can be checked."
+
+  - id: AR-SOR-OWN
+    impl: rate_vs_own_sor
+    check: arithmetic
+    title: SoR table matches the official SoR; BOQ rates sit at their SoR reference rate
+    severity: critical
+    source: {code: "Schedule of Rates", edition: "per loaded SoR file (point rates)", clause: "Stage 4: project costing per latest SoR", verified: false}
+    params:
+      table_tolerance: 0.005   # printed SoR rate may differ from the official file by 0.5% (rounding)
+      max_markup: 1.6          # BOQ rate above 1.6x its SoR rate goes to review (team rule; set per NHAI practice)

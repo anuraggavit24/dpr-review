@@ -1,0 +1,47 @@
+# Limit rules: adopted design values against code limits.
+#
+# WARNING: the numeric limits below are the team's reading of the codes and
+# are NOT verified against the code text. The radius limit is computed from
+# the IRC:73 relation R = V^2 / (127 (e + f)); for 4/6-lane projects IRC:SP:84
+# / SP:87 tables should replace it once someone has the code in hand.
+# Keep verified: false until a highway engineer signs off.
+
+rules:
+  - id: LM-RADIUS
+    impl: min_radius
+    check: limits
+    title: Horizontal curve radius >= minimum for design speed
+    severity: critical
+    source: {code: "IRC:73", edition: "1980", clause: "Horizontal curves: R = V^2 / 127(e+f) (clause no. to verify)", verified: false}
+    params:
+      # max superelevation e and side friction f by terrain
+      terrain:
+        plain: {e: 0.07, f: 0.15}
+        rolling: {e: 0.07, f: 0.15}
+        mountainous: {e: 0.10, f: 0.15}
+        steep: {e: 0.10, f: 0.15}
+
+  - id: LM-GRADIENT
+    impl: max_gradient
+    check: limits
+    title: Longitudinal gradient <= limiting gradient
+    severity: major
+    source: {code: "IRC:73", edition: "1980", clause: "Gradients: limiting gradient by terrain (clause no. to verify)", verified: false}
+    params:
+      limiting_pct: {plain: 5.0, rolling: 5.0, mountainous: 6.0, steep: 7.0}
+
+  - id: LM-LANE
+    impl: min_lane_width
+    check: limits
+    title: Lane width >= 3.5 m
+    severity: major
+    source: {code: "IRC:73 / IRC:SP:84", edition: "1980 / 2019", clause: "Width of carriageway (clause no. to verify)", verified: false}
+    params: {min_m: 3.5}
+
+  - id: LM-EIRR
+    impl: min_eirr
+    check: limits
+    title: EIRR >= 12% viability threshold
+    severity: major
+    source: {code: "IRC:SP:30", edition: "2009", clause: "Economic viability threshold (clause no. to verify)", verified: false}
+    params: {min_pct: 12.0}

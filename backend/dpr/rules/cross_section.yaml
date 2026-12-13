@@ -1,0 +1,109 @@
+# Cross-section ("witness chain") rules: one fact checked along independent
+# paths across volumes. traffic -> MSA -> pavement -> BOQ quantity.
+#
+# EDITION VERSIONING: a DPR is checked against the IRC:37 edition in force at
+# its report date. valid_from / valid_to below are APPROXIMATE publication
+# dates. Confirm the adoption dates before relying on them.
+#
+# MSA tolerance is DIRECTIONAL. Understating design traffic gives a thinner,
+# cheaper pavement, so understatement beyond printed rounding + `under`
+# (method variance between consultants) is flagged. Overstatement beyond
+# `over` only goes to review (conservative, but may pad cost).
+#
+# The MSA formula is the same in all three editions; the lane distribution
+# factor (LDF) table is not. Two-lane single carriageway: 0.75 in IRC:37-2001,
+# 0.50 from IRC:37-2012. A 2010 two-lane DPR using 0.75 is correct; the same
+# value in a 2020 DPR is not. Checking it against the wrong edition produces a
+# false flag that an NHAI engineer will spot immediately.
+
+rules:
+  # ---------------------------------------------------------- MSA recompute
+  - id: XS-MSA-2001
+    impl: msa_recompute
+    check: cross_section
+    title: Design MSA reproduces from traffic inputs
+    severity: critical
+    source: {code: "IRC:37", edition: "2001", clause: "Computation of design traffic (cumulative standard axles)", verified: false}
+    valid_from: "2001-01-01"
+    valid_to: "2012-08-01"
+    params: {tolerance: 1.0, under: 0.02, over: 0.15}
+
+  - id: XS-MSA-2012
+    impl: msa_recompute
+    check: cross_section
+    title: Design MSA reproduces from traffic inputs
+    severity: critical
+    source: {code: "IRC:37", edition: "2012", clause: "Computation of design traffic (cumulative standard axles)", verified: false}
+    valid_from: "2012-08-01"
+    valid_to: "2018-12-01"
+    params: {tolerance: 1.0, under: 0.02, over: 0.15}
+
+  - id: XS-MSA-2018
+    impl: msa_recompute
+    check: cross_section
+    title: Design MSA reproduces from traffic inputs
+    severity: critical
+    source: {code: "IRC:37", edition: "2018", clause: "Computation of design traffic (cumulative standard axles)", verified: false}
+    valid_from: "2018-12-01"
+    params: {tolerance: 1.0, under: 0.02, over: 0.15}
+
+  # ---------------------------------------------------------- LDF by edition
+  - id: XS-LDF-2001
+    impl: ldf_edition
+    check: cross_section
+    title: Lane distribution factor matches IRC:37 table
+    severity: major
+    source: {code: "IRC:37", edition: "2001", clause: "Lane distribution factor", verified: false}
+    valid_from: "2001-01-01"
+    valid_to: "2012-08-01"
+    params:
+      tolerance: 1.0
+      table: {"2-lane": 0.75, "4-lane-divided": 0.75, "6-lane-divided": 0.60}
+
+  - id: XS-LDF-2012
+    impl: ldf_edition
+    check: cross_section
+    title: Lane distribution factor matches IRC:37 table
+    severity: major
+    source: {code: "IRC:37", edition: "2012", clause: "Lane distribution factor", verified: false}
+    valid_from: "2012-08-01"
+    valid_to: "2018-12-01"
+    params:
+      tolerance: 1.0
+      table: {"2-lane": 0.50, "4-lane-divided": 0.75, "6-lane-divided": 0.60}
+
+  - id: XS-LDF-2018
+    impl: ldf_edition
+    check: cross_section
+    title: Lane distribution factor matches IRC:37 table
+    severity: major
+    source: {code: "IRC:37", edition: "2018", clause: "Lane distribution factor", verified: false}
+    valid_from: "2018-12-01"
+    params:
+      tolerance: 1.0
+      table: {"2-lane": 0.50, "4-lane-divided": 0.75, "6-lane-divided": 0.60}
+
+  # ---------------------------------------------------------- cross-volume
+  - id: XS-MSA-XVOL
+    impl: msa_cross_volume
+    check: cross_section
+    title: Traffic chapter MSA = pavement chapter MSA
+    severity: critical
+    source: {code: "Internal consistency", edition: "n/a", clause: "Traffic volume vs pavement volume", verified: true}
+    params: {tolerance: 1.0}
+
+  - id: XS-LAYER-QTY
+    impl: layer_quantity
+    check: cross_section
+    title: BOQ layer quantity = length x carriageway width x thickness
+    severity: major
+    source: {code: "Internal consistency", edition: "n/a", clause: "Pavement design vs BOQ quantities", verified: true}
+    params:
+      tolerance: 1.0
+      # Quantities within [expected, expected * (1 + extra_allowance)] pass
+      # (junctions, widening at curves, lay-byes). Outside that band the score
+      # is the excess over `over_tol` (above) or shortfall over `under_tol`
+      # (below). The allowance and tolerance no longer stack.
+      extra_allowance: 0.08
+      over_tol: 0.02
+      under_tol: 0.03

@@ -1,0 +1,25 @@
+# SYNTHETIC rate bands matching the synthetic generator. NOT a real Schedule of
+# Rates. Applied ONLY to documents whose provenance is "synthetic".
+#
+# Real SoR files: one YAML per state + year, e.g. maharashtra_2023.yaml, with
+#   name, state, valid_from, valid_to, provenance: real
+#   items: - key / match terms / unit / min / max (rupees per unit)
+# The checker picks the file whose state matches the DPR and whose window
+# covers the report date. No file -> "no SoR loaded" (review), never a pass.
+name: "Synthetic rate bands (testing only)"
+provenance: synthetic
+state: "*"
+valid_from: "2000-01-01"
+items:
+  - {key: clearing, match: ["clearing and grubbing"], unit: sqm, min: 15, max: 30}
+  - {key: embankment, match: ["embankment"], unit: cum, min: 180, max: 320}
+  - {key: subgrade, match: ["subgrade"], unit: cum, min: 250, max: 400}
+  - {key: gsb, match: ["granular sub-base", "gsb"], unit: cum, min: 1600, max: 2200}
+  - {key: wmm, match: ["wet mix macadam", "wmm"], unit: cum, min: 2000, max: 2600}
+  - {key: prime, match: ["prime coat"], unit: sqm, min: 25, max: 40}
+  - {key: tack, match: ["tack coat"], unit: sqm, min: 10, max: 18}
+  - {key: dbm, match: ["dense bituminous macadam", "dbm"], unit: cum, min: 8000, max: 11000}
+  - {key: bc, match: ["bituminous concrete", "(bc)"], unit: cum, min: 10000, max: 13500}
+  - {key: pipe_culvert, match: ["pipe culvert"], unit: nos, min: 800000, max: 1500000}
+  - {key: box_culvert, match: ["box culvert"], unit: nos, min: 3000000, max: 6000000}
+  - {key: drain, match: ["roadside drain"], unit: m, min: 2500, max: 4000}
